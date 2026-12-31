@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #090B12;
+  --color-surface: #11141D;
+  --color-raised: #191D28;
+  --color-gold: #C5A46D;
+  --color-ink: #F2EBDD;
+  --color-muted: #9698A3;
+  --color-future: #657DAD;
+  --color-line: #292D38;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-medium; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+}
+
+.stars {
+  position: absolute; inset: 0;
+  background-repeat: repeat;
+  animation: twinkle 9s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: .25 } to { opacity: .6 } }
+
+.horizon {
+  position: absolute; left: -25%; right: -25%; top: 82%; height: 60vh;
+  border-radius: 50%;
+  border-top: 1px solid rgb(197 164 109 / .35);
+  box-shadow: 0 -30px 90px -20px rgb(101 125 173 / .3);
+  background: var(--color-bg);
+}
+.grain {
+  position: absolute; inset: 0; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) { .stars { animation: none; } }
+.glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(60% 50% at 80% 25%, rgb(101 125 173 / .16), transparent),
+    radial-gradient(45% 40% at 10% 90%, rgb(197 164 109 / .07), transparent);
+}
+.field { @apply mt-2 w-full rounded-sm border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted focus:border-gold; color-scheme: dark; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Living universe: transform and opacity only, to stay smooth on phones */
+@keyframes spin { to { rotate: 360deg } }
+@keyframes drift { to { translate: 40px -30px } }
+.stars { inset: -40px; animation: twinkle 9s ease-in-out infinite alternate, drift 70s linear infinite alternate; }
+.glow { inset: -40px; animation: drift 35s ease-in-out infinite alternate; }
+.orbit { position: absolute; border: 1px solid rgb(197 164 109 / .25); border-radius: 50%; animation: spin var(--speed) linear infinite; }
+.marker { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px; animation: spin var(--speed) linear infinite reverse; }
+.portal:hover .orbit, .portal:hover .marker, .portal:focus-within .orbit, .portal:focus-within .marker { animation-play-state: paused; }
+.sphere { position: absolute; inset: 31%; border-radius: 50%; animation: spin 40s linear infinite;
+  background: conic-gradient(#11141D, #657DAD55, #11141D, #C5A46D44, #11141D); box-shadow: 0 0 80px #657DAD44; }
+@media (prefers-reduced-motion: reduce) { .stars, .glow, .orbit, .marker, .sphere { animation: none; } }
